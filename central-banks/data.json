@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T10:41:00Z",
+ "generated": "2026-12-12T21:04:45Z",
  "demo": false,
  "history_start": "2019-01-01",
  "banks": [
@@ -9,7 +9,7 @@
    "name": "Federal Reserve",
    "rate_name": "Fed funds target range",
    "rate": 4.25,
-   "asof": "2026-12-11",
+   "asof": "2026-12-12",
    "last": {
     "date": "2026-12-09",
     "bp": 25,
@@ -130,7 +130,7 @@
      4.25
     ],
     [
-     "2026-12-11",
+     "2026-12-12",
      4.25
     ]
    ],
@@ -666,13 +666,17 @@
    "name": "Reserve Bank of Australia",
    "rate_name": "Cash rate target",
    "rate": 4.85,
-   "asof": "2026-12-10",
+   "asof": "2026-12-03",
    "last": {
     "date": "2026-12-08",
-    "bp": 0,
-    "kind": "hold"
+    "bp": null,
+    "kind": "pending"
    },
-   "prev": null,
+   "prev": {
+    "date": "2026-11-03",
+    "bp": 25,
+    "kind": "hike"
+   },
    "next": {
     "utc": "2027-02-09T03:30:00Z",
     "approx": false
@@ -799,12 +803,12 @@
      4.85
     ],
     [
-     "2026-12-10",
+     "2026-12-03",
      4.85
     ]
    ],
    "last_meeting_on_file": "2027-12-14",
-   "source": "own feed"
+   "source": "BIS AU"
   },
   {
    "code": "NZD",
@@ -1203,7 +1207,7 @@
  ],
  "log": [
   "OK   BIS policy rates (AU, CA, CH, GB, JP, NO, NZ, SE)",
-  "OK   USD  Fed       4.25% as of 2026-12-11 (FRED DFEDTARU), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
+  "OK   USD  Fed       4.25% as of 2026-12-12 (FRED DFEDTARU), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
   "OK   EUR  ECB       2.5% as of 2026-12-11 (FRED ECBDFR), last: {'date': '2026-10-29', 'bp': 0, 'kind': 'hold'}",
   "OK   GBP  own feed: 4.0% as of 2026-12-10",
   "OK   GBP  BoE       4.0% as of 2026-12-10 (own feed), last: {'date': '2026-11-05', 'bp': 25, 'kind': 'hike'}",
@@ -1213,8 +1217,8 @@
   "OK   CAD  own feed: 2.75% as of 2026-12-10",
   "OK   CAD  BoC       2.75% as of 2026-12-10 (own feed), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
   "NOTE CAD: meeting dates in config.json run out on 2026-12-09, add the next year's",
-  "OK   AUD  own feed: 4.85% as of 2026-12-10",
-  "OK   AUD  RBA       4.85% as of 2026-12-10 (own feed), last: {'date': '2026-12-08', 'bp': 0, 'kind': 'hold'}",
+  "WARN AUD  own feed failed, using BIS: could not fetch https://www.rba.gov.au/statistics/tables/csv/f1-data.csv (HTTP Error 403: Forbidden)",
+  "OK   AUD  RBA       4.85% as of 2026-12-03 (BIS AU), last: {'date': '2026-12-08', 'bp': None, 'kind': 'pending'}",
   "OK   NZD  RBNZ      2.75% as of 2026-12-04 (BIS NZ), last: {'date': '2026-12-09', 'bp': None, 'kind': 'pending'}",
   "OK   NOK  own feed: 4.5% as of 2026-12-10",
   "OK   NOK  Norges    4.5% as of 2026-12-10 (own feed), last: {'date': '2026-11-05', 'bp': 0, 'kind': 'hold'}",
