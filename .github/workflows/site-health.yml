@@ -2,7 +2,8 @@ name: "Site health: check pages and data"
 # Checks the live site every 15 minutes: every page loads (also in a real browser, so a JavaScript
 # error or a "could not load the data" message counts), every data job's last run worked, and every
 # data file is fresh. Problems become GitHub issues labelled "site-alert", assigned to the repo
-# owner, so GitHub emails them: one email when a problem starts, one when it's fixed.
+# owner, so GitHub emails them: one email when a problem has lasted 2 checks in a row, one when it
+# has been fixed for about an hour. Short blips send nothing.
 # The checks are in .github/health/check.py (limits for each page are at the top of that file).
 #
 # GitHub only fires scheduled jobs a few times a day in practice, so each run keeps checking for
