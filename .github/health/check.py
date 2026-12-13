@@ -7,6 +7,15 @@ which makes GitHub email the owner. While the problem lasts the issue is only ed
 no email. A new kind of problem on the same part of the site adds a comment (one email). When the
 problem is gone the issue is closed with a short note (one "all clear" email).
 
+To keep the emails down to real problems:
+  - a file that comes back empty, cut short or not valid JSON is downloaded again before it counts;
+  - a problem must show up on CONFIRM_CHECKS checks in a row (default 2, so 15 minutes) before it
+    opens an issue or adds a comment, so a short GitHub Pages hiccup sends nothing;
+  - an issue only closes after the part of the site has been fine for CLEAR_CHECKS checks in a row
+    (default 4, about an hour), so a problem that comes and goes doesn't send open/close pairs;
+  - when several parts of the site break at once in the same way (pages or data files not loading),
+    it is the website host, not the pages, so ONE "Whole website" alert is sent instead of one each.
+
 Everything the check reads is the LIVE site (what visitors get), plus the GitHub Actions run history.
 
 Settings come from environment variables (the workflow sets them):
@@ -16,6 +25,9 @@ Settings come from environment variables (the workflow sets them):
   LOOP_MINUTES  keep checking for this long (0 = check once)
   EVERY_MINUTES gap between checks (default 15)
   BROWSER=0     skip the headless-browser page check
+  CONFIRM_CHECKS  checks in a row a problem must show before it alerts (default 2)
+  CLEAR_CHECKS    checks in a row a part must be fine before its issue closes (default 4)
+  RETRY_WAIT    seconds between download retries (default 20)
 """
 import csv
 import io
@@ -41,6 +53,11 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 DRY = os.environ.get("DRY_RUN", "0") == "1"
 LABEL = "site-alert"
 UA = "pulse-site-health-check"
+CONFIRM = max(1, int(os.environ.get("CONFIRM_CHECKS", "2")))
+CLEAR = max(1, int(os.environ.get("CLEAR_CHECKS", "4")))
+# If this many parts of the site fail at the same time only because pages/files didn't load or came
+# back broken, it's the host (GitHub Pages), so one site-wide alert goes out instead.
+HOST_BLIP_AREAS = 3
 
 # ---------------------------------------------------------------------------------------------
 # What to check. Edit here when a page or data job is added, moved or re-timed.
@@ -142,14 +159,20 @@ def ago(hours):
 # ---------------------------------------------------------------------------------------------
 # HTTP helpers
 # ---------------------------------------------------------------------------------------------
-def http(url, tries=3, wait=20, timeout=30):
-    """GET a URL, retrying. Returns (status, bytes or None, error text)."""
+def http(url, tries=3, wait=int(os.environ.get("RETRY_WAIT", "20")), timeout=30, good=None):
+    """GET a URL, retrying. Returns (status, bytes or None, error text).
+    good(bytes) -> bool: if given, a reply that fails it (e.g. empty or cut short) is fetched again;
+    the last reply is returned if it never passes."""
     last = (0, None, "")
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Cache-Control": "no-cache"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.status, r.read(), ""
+                last = (r.status, r.read(), "")
+            if good is None or good(last[1]):
+                return last
+            print("  (odd reply from %s: HTTP %s, %d bytes, starts %r%s)" % (
+                url, last[0], len(last[1]), last[1][:60], " - trying again" if i < tries - 1 else ""))
         except urllib.error.HTTPError as e:
             last = (e.code, None, "HTTP %d" % e.code)
         except Exception as e:  # timeouts, DNS, connection resets
@@ -183,8 +206,20 @@ def api(method, path, body=None, ok=(200, 201, 204)):
 # Checks. Each returns a list of (kind, text). "kind" is stable for the same sort of problem;
 # "text" can change (e.g. "40 hours old" -> "41 hours old") without counting as a new problem.
 # ---------------------------------------------------------------------------------------------
+def _is_json(b):
+    try:
+        json.loads(b)
+        return True
+    except Exception:
+        return False
+
+
+def _is_page(b):
+    return len(b) >= 300 and b"<" in b[:200]
+
+
 def get_json(path, problems, label):
-    st, body, err = http(live(path))
+    st, body, err = http(live(path), good=_is_json)
     if body is None:
         problems.append(("fetch:" + path, "%s (%s) could not be downloaded: %s" % (label, path, err)))
         return None
@@ -260,7 +295,7 @@ def data_checks(area_id, problems):
                                      "%d releases were due since then and none came in (e.g. %s)" % (
                                          london(changed), ago(h), len(due), eg)))
     elif area_id == "index":
-        st, body, err = http(live("index-contribution-site/spy-weights.csv"))
+        st, body, err = http(live("index-contribution-site/spy-weights.csv"), good=lambda b: len(b) > 100)
         if body is None:
             problems.append(("fetch:spy", "SPY weights file could not be downloaded: " + err))
         else:
@@ -270,7 +305,7 @@ def data_checks(area_id, problems):
                 problems.append(("broken:spy", "SPY weights file has no 'asof' date on its first line"))
             else:
                 check_asof(asof, "spy", "SPY weights", 3, "us", problems)
-        st, body, err = http(live("index-contribution-site/periods.csv"))
+        st, body, err = http(live("index-contribution-site/periods.csv"), good=lambda b: len(b) > 100)
         if body is None:
             problems.append(("fetch:periods", "Week/Month/YTD closes file could not be downloaded: " + err))
         else:
@@ -374,7 +409,7 @@ def data_checks(area_id, problems):
 
 
 def page_check(path, problems):
-    st, body, err = http(live(path.split("#")[0]))
+    st, body, err = http(live(path.split("#")[0]), good=_is_page)
     if body is None:
         problems.append(("down:" + path, "Page %s is not loading (%s)" % (BASE + path, err)))
         return False
@@ -607,8 +642,25 @@ def ensure_label():
         print("  (label: %s)" % e)
 
 
-def sync_issues(found, skip_close=()):
-    """found: {area_id: (area, [(kind, text), ...])}"""
+def sync_issues(found, state, skip_close=()):
+    """found: {area_id: (area, [(kind, text), ...])} - everything seen on THIS check.
+    state: {"seen": set of "area|kind" seen on the previous check(s), "streak": {key: checks in a row},
+            "clean": {area_id: clean checks in a row}} - kept between checks by main().
+    A problem only alerts once it has shown up CONFIRM checks in a row (or its issue is already open
+    and lists it). An open issue only closes after CLEAR clean checks in a row."""
+    streak = state["streak"]
+    now_keys = {"%s|%s" % (aid, k) for aid, (_, probs) in found.items() for k, _ in probs}
+    for key in list(streak):
+        if key not in now_keys:
+            del streak[key]
+    for key in now_keys:
+        streak[key] = streak.get(key, 0) + 1
+    for aid in [a["id"] for a in AREAS] + ["site"]:
+        if aid in found:
+            state["clean"][aid] = 0
+        elif aid not in skip_close:
+            state["clean"][aid] = state["clean"].get(aid, 0) + 1
+
     if DRY and not TOKEN:
         print("  (no GitHub token: not looking at issues)")
         return
@@ -616,17 +668,25 @@ def sync_issues(found, skip_close=()):
     stamp = london(now_utc())
     for aid, (area, probs) in found.items():
         issue = existing.get(aid)
+        old_kinds = kinds_in(issue["body"]) if issue else set()
+        confirmed = [(k, t) for k, t in probs
+                     if k in old_kinds or streak.get("%s|%s" % (aid, k), 0) >= CONFIRM]
+        for k, t in probs:
+            if (k, t) not in confirmed:
+                print("  (seen on %d of the %d checks in a row needed to alert) [%s] %s" % (
+                    streak.get("%s|%s" % (aid, k), 0), CONFIRM, aid, t))
+        if not confirmed:
+            continue
         if not issue:
-            title = "Site alert: %s - %s" % (area["name"], probs[0][1][:90])
+            title = "Site alert: %s - %s" % (area["name"], confirmed[0][1][:90])
             print("  OPEN issue: " + title)
             if not DRY:
-                api("POST", "/issues", {"title": title, "body": render(area, probs, stamp),
+                api("POST", "/issues", {"title": title, "body": render(area, confirmed, stamp),
                                         "labels": [LABEL], "assignees": [OWNER]})
             continue
-        old_kinds = kinds_in(issue["body"])
         m = re.search(r"First noticed: (.*?) London", issue["body"] or "")
-        body = render(area, probs, m.group(1) if m else stamp)
-        new = [t for k, t in probs if k not in old_kinds]
+        body = render(area, confirmed, m.group(1) if m else stamp)
+        new = [t for k, t in confirmed if k not in old_kinds]
         if new:
             print("  COMMENT on #%d: new problem(s)" % issue["number"])
             if not DRY:
@@ -637,26 +697,36 @@ def sync_issues(found, skip_close=()):
             if not DRY:
                 api("PATCH", "/issues/%d" % issue["number"], {"body": body})
     for aid, issue in existing.items():
-        if aid not in found and aid not in skip_close:
-            print("  CLOSE #%d (%s is fine again)" % (issue["number"], aid))
-            if not DRY:
-                api("POST", "/issues/%d/comments" % issue["number"],
-                    {"body": "All clear: the health check at %s London found no problems here any more, "
-                             "so this is closed. It reopens as a new issue if it happens again." % stamp})
-                api("PATCH", "/issues/%d" % issue["number"], {"state": "closed", "state_reason": "completed"})
+        if aid in found or aid in skip_close:
+            continue
+        clean = state["clean"].get(aid, 0)
+        if clean < CLEAR:
+            print("  #%d (%s) fine on %d of %d checks needed before closing" % (issue["number"], aid, clean, CLEAR))
+            continue
+        print("  CLOSE #%d (%s is fine again)" % (issue["number"], aid))
+        if not DRY:
+            api("POST", "/issues/%d/comments" % issue["number"],
+                {"body": "All clear: the health check has found no problems here since %s London "
+                         "(%d checks in a row), so this is closed. A new issue opens if it happens again." % (
+                             london(now_utc() - timedelta(minutes=15 * (CLEAR - 1))), clean)})
+            api("PATCH", "/issues/%d" % issue["number"], {"state": "closed", "state_reason": "completed"})
 
 
-# ---------------------------------------------------------------------------------------------
-def run_once(browser, seen_before, seen_now):
+# Problems that only mean "the file/page didn't arrive properly" - the host's fault when many at once.
+HOSTY = ("down:", "fetch:", "broken:")
+
+
+def run_once(browser, state):
     print("== Check at %s London (%s)" % (london(now_utc()), BASE))
     found = {}
 
     # 1. Is the site there at all? If the home page and most pages are down, send ONE alert.
     site_probs = []
     for f in SITE_FILES:
-        st, body, err = http(live(f))
-        if body is None:
-            site_probs.append(("down:" + f, "Shared file %s (menu/glossary on every page) is not loading: %s" % (f, err)))
+        st, body, err = http(live(f), good=lambda b: len(b) > 100)
+        if body is None or len(body) <= 100:
+            site_probs.append(("down:" + f, "Shared file %s (menu/glossary on every page) is not loading: %s" % (
+                f, err or "came back empty")))
     down = []
     for a in AREAS:
         p = []
@@ -667,10 +737,8 @@ def run_once(browser, seen_before, seen_now):
                            "Example: %s" % (len(down), len(AREAS), down[0][1][0][1])))
         found["site"] = ({"id": "site", "name": "Whole website", "page": ""}, site_probs)
         print("  Site down: only the site-wide alert is sent this round")
-        sync_issues(found, skip_close=[a["id"] for a in AREAS])
+        sync_issues(found, state, skip_close=[a["id"] for a in AREAS])
         return
-    if site_probs:
-        found["site"] = ({"id": "site", "name": "Whole website", "page": ""}, site_probs)
     down_ids = {a["id"]: p for a, p in down}
 
     # 2. Each part of the site.
@@ -683,27 +751,35 @@ def run_once(browser, seen_before, seen_now):
         data_checks(a["id"], probs)
         if a["id"] == "home" and os.environ.get("TEST_ALERT") == "1":
             probs.append(("test", "TEST ALERT to check the emails reach you. Nothing is wrong; "
-                                  "this closes itself on the next check."))
+                                  "this closes itself after about an hour."))
         job_checks(a, probs)
         if not probs:
-            # Only open a browser when the page itself is up. A browser complaint must show up on
-            # two checks in a row before it counts, so a page caught mid-update doesn't alert.
+            # Only open a browser when the page itself is up. Like every problem, a browser
+            # complaint must show up on CONFIRM checks in a row before it alerts.
             for path in [a["page"]] + a.get("extra_pages", []):
                 for t in browser.check(path):
-                    key = "browser:" + path + ":" + re.sub(r"\d+", "N", t)[:80]
-                    seen_now.add(key)
-                    if key in seen_before:
-                        probs.append((key, t))
-                    else:
-                        print("  (browser, will confirm on the next check) " + t)
+                    probs.append(("browser:" + path + ":" + re.sub(r"\d+", "N", t)[:80], t))
         for k, t in probs:
             print("  [%s] %s" % (a["id"], t))
         if probs:
             found[a["id"]] = (a, probs)
 
+    # 3. Several parts failing at once only because files didn't arrive = the host, not the pages.
+    hosty = [aid for aid, (_, probs) in found.items() if all(k.startswith(HOSTY) for k, _ in probs)]
+    if len(hosty) >= HOST_BLIP_AREAS:
+        names = ", ".join(found[aid][0]["name"] for aid in hosty)
+        site_probs.append(("host", "%d parts of the site could not load their pages or data properly at the "
+                           "same time (%s). This is usually GitHub Pages having a hiccup, not a fault in the "
+                           "pages. Example: %s" % (len(hosty), names, found[hosty[0]][1][0][1])))
+        print("  %d parts failed to load at once (%s): one site-wide alert instead" % (len(hosty), names))
+        for aid in hosty:
+            del found[aid]
+    if site_probs:
+        found["site"] = ({"id": "site", "name": "Whole website", "page": ""}, site_probs)
+
     if not found:
         print("  All fine")
-    sync_issues(found)
+    sync_issues(found, state, skip_close=hosty if len(hosty) >= HOST_BLIP_AREAS else ())
 
 
 def main():
@@ -715,21 +791,19 @@ def main():
     if not DRY:
         ensure_label()
     browser = Browser()
-    seen_browser = set()
+    state = {"streak": {}, "clean": {}}
     failures = 0
     try:
         while True:
             started = time.time()
-            seen_now = set()
             try:
-                run_once(browser, seen_browser, seen_now)
+                run_once(browser, state)
                 failures = 0
             except Exception as e:
                 failures += 1
                 print("Check failed: %s" % e)
                 if failures >= 3:
                     raise
-            seen_browser = seen_now
             if time.time() + every * 60 > end:
                 break
             time.sleep(max(0, every * 60 - (time.time() - started)))

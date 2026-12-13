@@ -19,7 +19,7 @@ The job **Site health: check pages and data** (`.github/workflows/site-health.ym
 | Speculator Positioning | yes | yes | refreshed within 100 hours; positions dated at most 11 US market days ago |
 | Whole site | nav.js and glossary.js | none | none |
 
-"Page loads" means two things. First, the page answers. Second, in a real (headless) browser it has no JavaScript error and doesn't show its own "could not load" message. A browser problem has to show up on two checks in a row before it alerts, so a page caught halfway through an update doesn't send an email.
+"Page loads" means two things. First, the page answers. Second, in a real (headless) browser it has no JavaScript error and doesn't show its own "could not load" message. Like every problem, a browser problem has to show up on two checks in a row before it alerts, so a page caught halfway through an update doesn't send an email.
 
 All data is read from the **live** site, so a GitHub Pages build that fails to publish also shows up as stale data.
 
@@ -27,11 +27,15 @@ All data is read from the **live** site, so a GitHub Pages build that fails to p
 
 Each problem opens a GitHub **issue** labelled `site-alert`, with one issue for each part of the site. The issue is assigned to the repo owner, so GitHub emails you.
 
-- **Problem starts:** 1 email.
+- **Problem starts:** 1 email, but only once it has shown up on **2 checks in a row** (15 minutes). A blip that is gone by the next check sends nothing.
 - **Problem continues:** no more emails. The issue text is quietly kept up to date.
-- **A different problem on the same page:** 1 email, as a comment on the open issue.
-- **Problem fixed:** the issue closes itself with an "All clear" comment, which sends 1 email.
-- **Whole site down:** 1 email in total, not one per page.
+- **A different problem on the same page:** 1 email, as a comment on the open issue (also only after 2 checks in a row).
+- **Problem fixed:** once the page has been fine for **4 checks in a row** (about an hour), the issue closes itself with an "All clear" comment, which sends 1 email. A problem that comes and goes inside that hour doesn't send open/close pairs.
+- **Whole site down, or 3+ pages failing to load at once:** 1 "Whole website" email in total, not one per page. This is usually GitHub Pages having a hiccup.
+
+Before a page or data file counts as broken (empty, cut short, or not valid JSON) it is downloaded again up to 3 times, 20 seconds apart. The job log shows what came back each time.
+
+On Sun 13 Dec 2026 the live site served empty or cut-short pages and data files on the 19:16 and 19:31 checks, a different set each time, while the files in the repo were fine. The old rules opened and closed 13 issues in 15 minutes. Under these rules that would have been one "Whole website" email.
 
 ## Changing a limit
 
