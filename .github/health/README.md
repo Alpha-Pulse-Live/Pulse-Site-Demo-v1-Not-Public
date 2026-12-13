@@ -23,6 +23,10 @@ The job **Site health: check pages and data** (`.github/workflows/site-health.ym
 
 All data is read from the **live** site, so a GitHub Pages build that fails to publish also shows up as stale data.
 
+## Alerts are paused (13 Dec 2026)
+
+Emails are switched **off** until the site goes live. The checks still run every 15 minutes and you can read the results in the job log. To turn emails back on, edit `.github/workflows/site-health.yml` on GitHub and change `ALERTS: "off"` to `ALERTS: "on"`.
+
 ## How the alert reaches you
 
 Each problem opens a GitHub **issue** labelled `site-alert`, with one issue for each part of the site. The issue is assigned to the repo owner, so GitHub emails you.

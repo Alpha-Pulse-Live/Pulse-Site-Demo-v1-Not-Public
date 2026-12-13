@@ -51,6 +51,9 @@ OWNER, NAME = REPO.split("/")
 BASE = os.environ.get("BASE_URL") or "https://%s.github.io/%s/" % (OWNER.lower(), NAME)
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 DRY = os.environ.get("DRY_RUN", "0") == "1"
+# ALERTS=off (set in site-health.yml): every check still runs and is logged, and stalled data jobs are
+# still restarted, but no issues are opened, commented on or closed, so no emails.
+ALERTS_OFF = os.environ.get("ALERTS", "on").strip().lower() == "off"
 LABEL = "site-alert"
 UA = "pulse-site-health-check"
 CONFIRM = max(1, int(os.environ.get("CONFIRM_CHECKS", "2")))
@@ -661,6 +664,12 @@ def sync_issues(found, state, skip_close=()):
         elif aid not in skip_close:
             state["clean"][aid] = state["clean"].get(aid, 0) + 1
 
+    if ALERTS_OFF:
+        for aid, (_, probs) in found.items():
+            for k, t in probs:
+                if streak.get("%s|%s" % (aid, k), 0) >= CONFIRM:
+                    print("  (alerts off, would alert) [%s] %s" % (aid, t))
+        return
     if DRY and not TOKEN:
         print("  (no GitHub token: not looking at issues)")
         return
@@ -788,7 +797,9 @@ def main():
     end = time.time() + loop_min * 60
     if DRY:
         print("DRY RUN: nothing will be changed on GitHub")
-    if not DRY:
+    if ALERTS_OFF:
+        print("ALERTS=off: checks run and are logged, but no alert issues (emails) are sent")
+    if not DRY and not ALERTS_OFF:
         ensure_label()
     browser = Browser()
     state = {"streak": {}, "clean": {}}

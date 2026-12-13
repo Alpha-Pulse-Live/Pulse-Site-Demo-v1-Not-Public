@@ -35,6 +35,9 @@ jobs:
       - name: Check the site every 15 minutes
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # Alert emails. "off" = checks still run and show in the log, but no issues/emails.
+          # Change to "on" when the site goes live.
+          ALERTS: "off"
           LOOP_MINUTES: "340"
           PYTHONUNBUFFERED: "1"   # show progress in the log as it happens
         run: python .github/health/check.py
