@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T22:03:41Z",
+ "generated": "2026-12-14T07:04:47Z",
  "demo": false,
  "history_start": "2019-01-01",
  "banks": [
@@ -666,7 +666,7 @@
    "name": "Reserve Bank of Australia",
    "rate_name": "Cash rate target",
    "rate": 4.85,
-   "asof": "2026-12-10",
+   "asof": "2026-12-11",
    "last": {
     "date": "2026-12-08",
     "bp": 0,
@@ -799,7 +799,7 @@
      4.85
     ],
     [
-     "2026-12-10",
+     "2026-12-11",
      4.85
     ]
    ],
@@ -1092,7 +1092,7 @@
    "name": "Sveriges Riksbank",
    "rate_name": "Policy rate",
    "rate": 2.0,
-   "asof": "2026-12-11",
+   "asof": "2026-12-14",
    "last": {
     "date": "2026-11-11",
     "bp": 25,
@@ -1193,7 +1193,7 @@
      2.0
     ],
     [
-     "2026-12-11",
+     "2026-12-14",
      2.0
     ]
    ],
@@ -1213,12 +1213,12 @@
   "OK   CAD  own feed: 2.75% as of 2026-12-10",
   "OK   CAD  BoC       2.75% as of 2026-12-10 (own feed), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
   "NOTE CAD: meeting dates in config.json run out on 2026-12-09, add the next year's",
-  "OK   AUD  own feed: 4.85% as of 2026-12-10",
-  "OK   AUD  RBA       4.85% as of 2026-12-10 (own feed), last: {'date': '2026-12-08', 'bp': 0, 'kind': 'hold'}",
+  "OK   AUD  own feed: 4.85% as of 2026-12-11",
+  "OK   AUD  RBA       4.85% as of 2026-12-11 (own feed), last: {'date': '2026-12-08', 'bp': 0, 'kind': 'hold'}",
   "OK   NZD  RBNZ      2.75% as of 2026-12-04 (BIS NZ), last: {'date': '2026-12-09', 'bp': None, 'kind': 'pending'}",
   "OK   NOK  own feed: 4.5% as of 2026-12-10",
   "OK   NOK  Norges    4.5% as of 2026-12-10 (own feed), last: {'date': '2026-11-05', 'bp': 0, 'kind': 'hold'}",
-  "OK   SEK  own feed: 2.0% as of 2026-12-11",
-  "OK   SEK  Riksbank  2.0% as of 2026-12-11 (own feed), last: {'date': '2026-11-11', 'bp': 25, 'kind': 'hike', 'unscheduled': True}"
+  "OK   SEK  own feed: 2.0% as of 2026-12-14",
+  "OK   SEK  Riksbank  2.0% as of 2026-12-14 (own feed), last: {'date': '2026-11-11', 'bp': 25, 'kind': 'hike', 'unscheduled': True}"
  ]
 }
