@@ -274,3 +274,6 @@ tv1001660246511,2026-12-11T07:00:00Z,GB,Services Output MoM,Oct,-0.1,0.1,0.2,%,,
 tv1001660246512,2026-12-11T07:00:00Z,GB,Services Output YoY,Oct,2.5,2.7,2.2,%,,medium
 tv1001661515102,2026-12-11T07:00:00Z,SE,Core Inflation Rate YoY,Nov,0.2,0.2,0.1,%,,medium
 tv1001661568301,2026-12-13T23:50:00Z,JP,Tankan Large Manufacturers Index,Q4,27,26,24,,,key
+tv1001693830105,2026-12-14T13:30:00Z,CA,Core Inflation Rate MoM s.a,Nov,0.1,,0.1,%,,key
+tv1001693830102,2026-12-14T13:30:00Z,CA,Inflation Rate MoM,Nov,-0.6,-0.4,0.2,%,,medium
+tv1001693830106,2026-12-14T13:30:00Z,CA,Inflation Rate YoY,Nov,2.4,2.6,3.1,%,,key
