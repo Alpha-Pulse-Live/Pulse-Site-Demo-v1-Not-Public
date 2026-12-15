@@ -1,7 +1,7 @@
 # Alpha Pulse site (Pulse-Site-Demo-v1-Not-Public)
 
 Everything on the Alpha Pulse site lives in this one repo and is served by GitHub Pages at
-https://mrmikerbrown-maker.github.io/Pulse-Site-Demo-v1-Not-Public/
+https://alpha-pulse-live.github.io/Pulse-Site-Demo-v1-Not-Public/
 
 The site is public to anyone with the link, despite the repo name.
 

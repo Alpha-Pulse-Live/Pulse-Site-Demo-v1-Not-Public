@@ -1,6 +1,6 @@
 # Economic calendar (rolling: last 5 working days, today, next 5)
 
-Live page: https://mrmikerbrown-maker.github.io/Pulse-Site-Demo-v1-Not-Public/calendar/
+Live page: https://alpha-pulse-live.github.io/Pulse-Site-Demo-v1-Not-Public/calendar/
 
 - `index.html` — the page. Reads `data/calendar.json`. Times shown in London time.
 - `scripts/fetch.py` — fetches a rolling window, 7 days back to 7 days ahead (the page shows the last 5 working days, today and the next 5).
