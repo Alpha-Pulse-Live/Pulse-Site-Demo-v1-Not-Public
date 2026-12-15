@@ -46,7 +46,7 @@ try:
 except Exception:  # pragma: no cover
     LONDON = timezone.utc
 
-REPO = os.environ.get("GITHUB_REPOSITORY", "mrmikerbrown-maker/Pulse-Site-Demo-v1-Not-Public")
+REPO = os.environ.get("GITHUB_REPOSITORY", "Alpha-Pulse-Live/Pulse-Site-Demo-v1-Not-Public")
 OWNER, NAME = REPO.split("/")
 BASE = os.environ.get("BASE_URL") or "https://%s.github.io/%s/" % (OWNER.lower(), NAME)
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
