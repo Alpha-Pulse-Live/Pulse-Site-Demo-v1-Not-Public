@@ -291,6 +291,7 @@ tv1001653880605,2026-12-15T13:30:00Z,US,Core PPI MoM,Nov,0.4,0.2,0,%,,medium
 tv1001652132101,2026-12-15T13:30:00Z,US,NY Empire State Manufacturing Index,Dec,15.9,9.5,7.8,,,medium
 tv1001653880603,2026-12-15T13:30:00Z,US,PPI MoM,Nov,-0.1,-0.2,0.1,%,,key
 tv1001654813201,2026-12-15T17:00:00Z,US,NOPA Soybean Oil Stocks,Nov,1.374,1.207,1.171,,B,medium
+tv1001660035102,2026-12-15T21:30:00Z,US,API Crude Oil Stock Change,w/o Dec 7,-1.432,0.8,2.231,,M,medium
 tv1001670626401,2026-12-15T21:45:00Z,NZ,Current Account,Q3,-9.33,-9.5,-1.67,NZ$,B,medium
 tv1001670626403,2026-12-15T21:45:00Z,NZ,Current Account Annual,Q3,-17.1,-17.3,-14.6,NZ$,B,medium
 tv1001663360003,2026-12-15T23:50:00Z,JP,Balance of Trade,Nov,-1217,-602.1,-480.7,¥,B,key
@@ -302,3 +303,4 @@ tv1001654033605,2026-12-16T07:00:00Z,GB,Core Inflation Rate YoY,Nov,2.8,2.9,2.8,
 tv1001654033606,2026-12-16T07:00:00Z,GB,Inflation Rate MoM,Nov,-0.3,-0.1,0.5,%,,medium
 tv1001654033607,2026-12-16T07:00:00Z,GB,Inflation Rate YoY,Nov,3.6,3.7,3.6,%,,key
 tv1001654033603,2026-12-16T07:00:00Z,GB,Services Inflation MoM,Nov,-0.3,-0.1,0.2,%,,medium
+tv1001661337901,2026-12-16T08:30:00Z,SE,Riksbank rate decision,,2,,2,%,,key
