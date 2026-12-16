@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T06:59:48Z",
+ "generated": "2026-12-16T09:16:50Z",
  "demo": false,
  "history_start": "2019-01-01",
  "banks": [
@@ -954,7 +954,7 @@
    "name": "Norges Bank",
    "rate_name": "Policy rate",
    "rate": 4.5,
-   "asof": "2026-12-14",
+   "asof": "2026-12-15",
    "last": {
     "date": "2026-11-05",
     "bp": 0,
@@ -1075,7 +1075,7 @@
      4.5
     ],
     [
-     "2026-12-14",
+     "2026-12-15",
      4.5
     ]
    ],
@@ -1088,20 +1088,22 @@
    "name": "Sveriges Riksbank",
    "rate_name": "Policy rate",
    "rate": 2.0,
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "last": {
-    "date": "2026-11-11",
-    "bp": 25,
-    "kind": "hike",
-    "unscheduled": true
+    "date": "2026-12-16",
+    "bp": null,
+    "kind": "pending"
    },
-   "prev": null,
+   "prev": {
+    "date": "2026-11-04",
+    "bp": 0,
+    "kind": "hold"
+   },
    "next": {
-    "utc": "2026-12-16T08:30:00Z",
+    "utc": "2027-02-03T08:30:00Z",
     "approx": false
    },
    "upcoming": [
-    "2026-12-16T08:30:00Z",
     "2027-02-03T08:30:00Z",
     "2027-03-24T08:30:00Z",
     "2027-05-05T07:30:00Z",
@@ -1189,7 +1191,7 @@
      2.0
     ],
     [
-     "2026-12-15",
+     "2026-12-16",
      2.0
     ]
    ],
@@ -1212,9 +1214,9 @@
   "OK   AUD  own feed: 4.85% as of 2026-12-15",
   "OK   AUD  RBA       4.85% as of 2026-12-15 (own feed), last: {'date': '2026-12-08', 'bp': 0, 'kind': 'hold'}",
   "OK   NZD  RBNZ      2.75% as of 2026-12-04 (BIS NZ), last: {'date': '2026-12-09', 'bp': None, 'kind': 'pending'}",
-  "OK   NOK  own feed: 4.5% as of 2026-12-14",
-  "OK   NOK  Norges    4.5% as of 2026-12-14 (own feed), last: {'date': '2026-11-05', 'bp': 0, 'kind': 'hold'}",
-  "OK   SEK  own feed: 2.0% as of 2026-12-15",
-  "OK   SEK  Riksbank  2.0% as of 2026-12-15 (own feed), last: {'date': '2026-11-11', 'bp': 25, 'kind': 'hike', 'unscheduled': True}"
+  "OK   NOK  own feed: 4.5% as of 2026-12-15",
+  "OK   NOK  Norges    4.5% as of 2026-12-15 (own feed), last: {'date': '2026-11-05', 'bp': 0, 'kind': 'hold'}",
+  "OK   SEK  own feed: 2.0% as of 2026-12-16",
+  "OK   SEK  Riksbank  2.0% as of 2026-12-16 (own feed), last: {'date': '2026-12-16', 'bp': None, 'kind': 'pending'}"
  ]
 }
