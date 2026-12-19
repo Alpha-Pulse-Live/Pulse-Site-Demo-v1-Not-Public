@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T06:42:21Z",
+ "generated": "2026-12-19T12:01:44Z",
  "demo": false,
  "schema": 3,
  "history_years": 10,
@@ -200,7 +200,7 @@
      "label": "Q3 2025",
      "value": 0.96
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "rate": {
@@ -2220,7 +2220,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 1.0,
    "verdict": "warm"
@@ -4690,7 +4690,7 @@
      "label": "Q3 2025",
      "value": 0.18
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "rate": {
@@ -10282,7 +10282,7 @@
      "label": "Q3 2025",
      "value": 0.32
     },
-    "kept": true,
+    "kept": false,
     "stale": false
    },
    "rate": {
@@ -12330,7 +12330,7 @@
       }
      ]
     },
-    "kept": true
+    "kept": false
    },
    "score": 0.33,
    "verdict": "normal"
@@ -12536,7 +12536,7 @@
      "label": "Q3 2025",
      "value": 0.42
     },
-    "kept": true,
+    "kept": false,
     "stale": false
    },
    "rate": {
@@ -15036,7 +15036,7 @@
      "label": "Q2 2025",
      "value": 0.98
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "rate": {
@@ -17068,7 +17068,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 0.33,
    "verdict": "normal"
