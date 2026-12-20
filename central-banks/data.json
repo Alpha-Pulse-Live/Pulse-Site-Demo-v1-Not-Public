@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T06:52:49Z",
+ "generated": "2026-12-20T12:44:14Z",
  "demo": false,
  "history_start": "2019-01-01",
  "banks": [
@@ -1214,7 +1214,7 @@
  ],
  "log": [
   "OK   BIS policy rates (AU, CA, CH, GB, JP, NO, NZ, SE)",
-  "FAIL USD: could not fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2019-01-01 (HTTP Error 403: Forbidden)",
+  "FAIL USD: could not fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL&cosd=2019-01-01 (HTTP Error 403: Forbidden)",
   "     USD: kept yesterday's figures",
   "OK   EUR  ECB       2.5% as of 2026-12-18 (FRED ECBDFR), last: {'date': '2026-12-17', 'bp': None, 'kind': 'pending'}",
   "OK   GBP  own feed: 4.0% as of 2026-12-17",
