@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T21:01:45Z",
+ "generated": "2026-12-20T23:45:42Z",
  "demo": false,
  "history_start": "2019-01-01",
  "banks": [
@@ -136,7 +136,8 @@
    ],
    "last_meeting_on_file": "2027-12-08",
    "lower": 4.0,
-   "source": "FRED DFEDTARU"
+   "source": "FRED DFEDTARU",
+   "stale": true
   },
   {
    "code": "EUR",
@@ -674,7 +675,7 @@
    "name": "Reserve Bank of Australia",
    "rate_name": "Cash rate target",
    "rate": 4.85,
-   "asof": "2026-12-17",
+   "asof": "2026-12-18",
    "last": {
     "date": "2026-12-08",
     "bp": 0,
@@ -807,7 +808,7 @@
      4.85
     ],
     [
-     "2026-12-17",
+     "2026-12-18",
      4.85
     ]
    ],
@@ -1213,7 +1214,8 @@
  ],
  "log": [
   "OK   BIS policy rates (AU, CA, CH, GB, JP, NO, NZ, SE)",
-  "OK   USD  Fed       4.25% as of 2026-12-20 (FRED DFEDTARU), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
+  "FAIL USD: could not fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL&cosd=2019-01-01 (HTTP Error 403: Forbidden)",
+  "     USD: kept yesterday's figures",
   "OK   EUR  ECB       2.5% as of 2026-12-18 (FRED ECBDFR), last: {'date': '2026-12-17', 'bp': None, 'kind': 'pending'}",
   "OK   GBP  own feed: 4.0% as of 2026-12-17",
   "OK   GBP  BoE       4.0% as of 2026-12-17 (own feed), last: {'date': '2026-12-17', 'bp': None, 'kind': 'pending'}",
@@ -1223,8 +1225,8 @@
   "OK   CAD  own feed: 2.75% as of 2026-12-17",
   "OK   CAD  BoC       2.75% as of 2026-12-17 (own feed), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
   "NOTE CAD: meeting dates in config.json run out on 2026-12-09, add the next year's",
-  "OK   AUD  own feed: 4.85% as of 2026-12-17",
-  "OK   AUD  RBA       4.85% as of 2026-12-17 (own feed), last: {'date': '2026-12-08', 'bp': 0, 'kind': 'hold'}",
+  "OK   AUD  own feed: 4.85% as of 2026-12-18",
+  "OK   AUD  RBA       4.85% as of 2026-12-18 (own feed), last: {'date': '2026-12-08', 'bp': 0, 'kind': 'hold'}",
   "OK   NZD  RBNZ      3.0% as of 2026-12-11 (BIS NZ), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
   "OK   NOK  own feed: 4.5% as of 2026-12-17",
   "OK   NOK  Norges    4.5% as of 2026-12-17 (own feed), last: {'date': '2026-12-17', 'bp': None, 'kind': 'pending'}",
