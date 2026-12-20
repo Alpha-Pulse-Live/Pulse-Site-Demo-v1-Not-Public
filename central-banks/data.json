@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T23:17:13Z",
+ "generated": "2026-12-20T06:52:49Z",
  "demo": false,
  "history_start": "2019-01-01",
  "banks": [
@@ -136,7 +136,8 @@
    ],
    "last_meeting_on_file": "2027-12-08",
    "lower": 4.0,
-   "source": "FRED DFEDTARU"
+   "source": "FRED DFEDTARU",
+   "stale": true
   },
   {
    "code": "EUR",
@@ -262,8 +263,7 @@
     ]
    ],
    "last_meeting_on_file": "2027-12-16",
-   "source": "FRED ECBDFR",
-   "stale": true
+   "source": "FRED ECBDFR"
   },
   {
    "code": "GBP",
@@ -1214,9 +1214,9 @@
  ],
  "log": [
   "OK   BIS policy rates (AU, CA, CH, GB, JP, NO, NZ, SE)",
-  "OK   USD  Fed       4.25% as of 2026-12-19 (FRED DFEDTARU), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
-  "FAIL EUR: could not fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECBDFR&cosd=2019-01-01 (HTTP Error 403: Forbidden)",
-  "     EUR: kept yesterday's figures",
+  "FAIL USD: could not fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2019-01-01 (HTTP Error 403: Forbidden)",
+  "     USD: kept yesterday's figures",
+  "OK   EUR  ECB       2.5% as of 2026-12-18 (FRED ECBDFR), last: {'date': '2026-12-17', 'bp': None, 'kind': 'pending'}",
   "OK   GBP  own feed: 4.0% as of 2026-12-17",
   "OK   GBP  BoE       4.0% as of 2026-12-17 (own feed), last: {'date': '2026-12-17', 'bp': None, 'kind': 'pending'}",
   "OK   JPY  BoJ       1.25% as of 2026-12-15 (BIS JP), last: {'date': '2026-12-18', 'bp': None, 'kind': 'pending'}",
