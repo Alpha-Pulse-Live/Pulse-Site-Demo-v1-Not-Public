@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T12:12:30Z",
+ "generated": "2026-12-21T06:39:12Z",
  "demo": false,
  "schema": 3,
  "history_years": 10,
@@ -4651,7 +4651,7 @@
      "label": "Aug 2025",
      "value": 5.0
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "growth": {
@@ -6726,7 +6726,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 1.0,
    "verdict": "warm"
@@ -6932,7 +6932,7 @@
      "label": "Q3 2025",
      "value": -0.23
     },
-    "kept": true,
+    "kept": false,
     "stale": false
    },
    "rate": {
@@ -8915,7 +8915,7 @@
       }
      ]
     },
-    "kept": true
+    "kept": false
    },
    "score": 0.33,
    "verdict": "normal"
@@ -10243,7 +10243,7 @@
      "label": "Nov 2025",
      "value": 6.6
     },
-    "kept": true,
+    "kept": false,
     "stale": false
    },
    "growth": {
@@ -12330,7 +12330,7 @@
       }
      ]
     },
-    "kept": true
+    "kept": false
    },
    "score": 0.33,
    "verdict": "normal"
@@ -12497,7 +12497,7 @@
      "label": "Oct 2025",
      "value": 4.3
     },
-    "kept": true,
+    "kept": false,
     "stale": false
    },
    "growth": {
@@ -12536,7 +12536,7 @@
      "label": "Q3 2025",
      "value": 0.42
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "rate": {
@@ -13752,7 +13752,7 @@
      "label": "Q2 2025",
      "value": -0.47
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "rate": {
@@ -14830,7 +14830,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": -0.33,
    "verdict": "normal"
