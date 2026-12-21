@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T15:56:05Z",
+ "generated": "2026-12-21T20:57:52Z",
  "demo": false,
  "history_start": "2019-01-01",
  "banks": [
@@ -9,7 +9,7 @@
    "name": "Federal Reserve",
    "rate_name": "Fed funds target range",
    "rate": 4.25,
-   "asof": "2026-12-20",
+   "asof": "2026-12-21",
    "last": {
     "date": "2026-12-09",
     "bp": 25,
@@ -130,14 +130,13 @@
      4.25
     ],
     [
-     "2026-12-20",
+     "2026-12-21",
      4.25
     ]
    ],
    "last_meeting_on_file": "2027-12-08",
    "lower": 4.0,
-   "source": "FRED DFEDTARU",
-   "stale": true
+   "source": "FRED DFEDTARU"
   },
   {
    "code": "EUR",
@@ -1206,8 +1205,7 @@
  ],
  "log": [
   "OK   BIS policy rates (AU, CA, CH, GB, JP, NO, NZ, SE)",
-  "FAIL USD: could not fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2019-01-01 (HTTP Error 403: Forbidden)",
-  "     USD: kept yesterday's figures",
+  "OK   USD  Fed       4.25% as of 2026-12-21 (FRED DFEDTARU), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
   "OK   EUR  ECB       2.5% as of 2026-12-21 (FRED ECBDFR), last: {'date': '2026-12-17', 'bp': None, 'kind': 'pending'}",
   "OK   GBP  own feed: 4.0% as of 2026-12-18",
   "OK   GBP  BoE       4.0% as of 2026-12-18 (own feed), last: {'date': '2026-12-17', 'bp': 0, 'kind': 'hold'}",
