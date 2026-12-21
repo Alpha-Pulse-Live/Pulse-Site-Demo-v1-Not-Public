@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T06:39:12Z",
+ "generated": "2026-12-21T15:14:47Z",
  "demo": false,
  "schema": 3,
  "history_years": 10,
@@ -200,7 +200,7 @@
      "label": "Q3 2025",
      "value": 0.96
     },
-    "kept": true,
+    "kept": false,
     "stale": false
    },
    "rate": {
@@ -219,7 +219,7 @@
     "asof_label": "Q3 2026",
     "infl_center": 2.0,
     "target": "2%",
-    "rec_rule": "gdp",
+    "rec_rule": "nber",
     "growth": {
      "freq": "Q",
      "x_center": 2.42,
@@ -258,13 +258,13 @@
        "Q1 2008",
        1.39,
        4.1,
-       0
+       1
       ],
       [
        "Q2 2008",
        1.38,
        4.38,
-       0
+       1
       ],
       [
        "Q3 2008",
@@ -861,37 +861,37 @@
        "Jan 2008",
        5.0,
        4.28,
-       0
+       1
       ],
       [
        "Feb 2008",
        4.9,
        4.03,
-       0
+       1
       ],
       [
        "Mar 2008",
        5.1,
        3.98,
-       0
+       1
       ],
       [
        "Apr 2008",
        5.0,
        3.94,
-       0
+       1
       ],
       [
        "May 2008",
        5.4,
        4.18,
-       0
+       1
       ],
       [
        "Jun 2008",
        5.6,
        5.02,
-       0
+       1
       ],
       [
        "Jul 2008",
@@ -1725,13 +1725,13 @@
        "Jan 2020",
        3.6,
        2.49,
-       1
+       0
       ],
       [
        "Feb 2020",
        3.5,
        2.33,
-       1
+       0
       ],
       [
        "Mar 2020",
@@ -1749,13 +1749,13 @@
        "May 2020",
        13.2,
        0.12,
-       1
+       0
       ],
       [
        "Jun 2020",
        11.0,
        0.65,
-       1
+       0
       ],
       [
        "Jul 2020",
@@ -2210,17 +2210,17 @@
       },
       {
        "from": 30,
-       "to": 162,
+       "to": 160,
        "label": "2009–20"
       },
       {
-       "from": 162,
+       "from": 160,
        "to": 236,
        "label": "2020–now"
       }
      ]
     },
-    "kept": true
+    "kept": false
    },
    "score": 1.0,
    "verdict": "warm"
@@ -6893,7 +6893,7 @@
      "label": "Oct 2025",
      "value": 2.6
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "growth": {
@@ -6932,7 +6932,7 @@
      "label": "Q3 2025",
      "value": -0.23
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "rate": {
@@ -8915,7 +8915,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 0.33,
    "verdict": "normal"
@@ -9042,7 +9042,7 @@
      "label": "Q3 2025",
      "value": 4.84
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "growth": {
@@ -9081,7 +9081,7 @@
      "label": "Q3 2025",
      "value": -0.35
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "rate": {
@@ -10076,7 +10076,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": -1.0,
    "verdict": "cool"
@@ -10282,7 +10282,7 @@
      "label": "Q3 2025",
      "value": 0.32
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "rate": {
@@ -12330,7 +12330,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 0.33,
    "verdict": "normal"
@@ -14997,7 +14997,7 @@
      "label": "Oct 2025",
      "value": 4.5
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "growth": {
@@ -17068,7 +17068,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 0.33,
    "verdict": "normal"
@@ -17235,7 +17235,7 @@
      "label": "Oct 2025",
      "value": 9.4
     },
-    "kept": true,
+    "kept": false,
     "stale": false
    },
    "growth": {
@@ -19288,7 +19288,7 @@
       }
      ]
     },
-    "kept": true
+    "kept": false
    },
    "score": -0.33,
    "verdict": "normal"
