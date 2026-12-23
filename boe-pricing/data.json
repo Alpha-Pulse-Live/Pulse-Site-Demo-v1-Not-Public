@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-23T01:30:10Z",
+ "generated": "2026-12-23T13:50:57Z",
  "sonia": {
-  "value": 3.9863,
-  "date": "2026-12-18"
+  "value": 3.9842,
+  "date": "2026-12-21"
  },
  "bank_rate": {
   "value": 4.0,
-  "date": "2026-12-21"
+  "date": "2026-12-22"
  },
  "path": {
   "meetings": [
