@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T06:45:42Z",
+ "generated": "2026-12-23T13:45:00Z",
  "demo": false,
  "schema": 3,
  "history_years": 10,
@@ -82,7 +82,7 @@
      "label": "Sep 2025",
      "value": 3.01
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "jobs": {
@@ -213,7 +213,7 @@
      "bp": 25
     },
     "since_label": "Jan 2021",
-    "kept": false
+    "kept": true
    },
    "compass": {
     "asof_label": "Q3 2026",
@@ -2220,7 +2220,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 1.0,
    "verdict": "warm"
@@ -2308,7 +2308,7 @@
      "label": "Oct 2025",
      "value": 2.1
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "jobs": {
@@ -2439,7 +2439,7 @@
      "bp": 25
     },
     "since_label": "Jan 2021",
-    "kept": false
+    "kept": true
    },
    "compass": {
     "asof_label": "Q3 2026",
@@ -4484,7 +4484,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 0.67,
    "verdict": "warm"
@@ -4572,7 +4572,7 @@
      "label": "Oct 2025",
      "value": 3.56
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "jobs": {
@@ -4703,7 +4703,7 @@
      "bp": 25
     },
     "since_label": "Jan 2021",
-    "kept": false
+    "kept": true
    },
    "compass": {
     "asof_label": "Q3 2026",
@@ -6726,7 +6726,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 1.0,
    "verdict": "warm"
@@ -6814,7 +6814,7 @@
      "label": "Sep 2025",
      "value": 2.88
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "jobs": {
@@ -6945,7 +6945,7 @@
      "bp": 25
     },
     "since_label": "Jan 2021",
-    "kept": false
+    "kept": true
    },
    "compass": {
     "asof_label": "Q3 2026",
@@ -8915,7 +8915,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 0.33,
    "verdict": "normal"
@@ -9003,7 +9003,7 @@
      "label": "Oct 2025",
      "value": 0.1
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "jobs": {
@@ -9094,7 +9094,7 @@
      "bp": -25
     },
     "since_label": "Jan 2021",
-    "kept": false
+    "kept": true
    },
    "compass": {
     "asof_label": "Q3 2026",
@@ -10076,7 +10076,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": -1.0,
    "verdict": "cool"
@@ -10164,7 +10164,7 @@
      "label": "Oct 2025",
      "value": 2.16
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "jobs": {
@@ -10295,7 +10295,7 @@
      "bp": 25
     },
     "since_label": "Jan 2021",
-    "kept": false
+    "kept": true
    },
    "compass": {
     "asof_label": "Q3 2026",
@@ -12330,7 +12330,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 0.33,
    "verdict": "normal"
@@ -12418,7 +12418,7 @@
      "label": "Sep 2025",
      "value": 3.22
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "jobs": {
@@ -12549,7 +12549,7 @@
      "bp": 25
     },
     "since_label": "Jan 2021",
-    "kept": false
+    "kept": true
    },
    "compass": {
     "asof_label": "Q3 2026",
@@ -13586,7 +13586,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 0.33,
    "verdict": "normal"
@@ -13674,7 +13674,7 @@
      "label": "Sep 2025",
      "value": 3.05
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "jobs": {
@@ -13765,7 +13765,7 @@
      "bp": 25
     },
     "since_label": "Jan 2021",
-    "kept": false
+    "kept": true
    },
    "compass": {
     "asof_label": "Q2 2026",
@@ -14830,7 +14830,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": -0.33,
    "verdict": "normal"
@@ -14918,7 +14918,7 @@
      "label": "Oct 2025",
      "value": 3.07
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "jobs": {
@@ -15049,7 +15049,7 @@
      "bp": 25
     },
     "since_label": "Jan 2021",
-    "kept": false
+    "kept": true
    },
    "compass": {
     "asof_label": "Q2 2026",
@@ -17068,7 +17068,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": 0.33,
    "verdict": "normal"
@@ -17156,7 +17156,7 @@
      "label": "Oct 2025",
      "value": 0.92
     },
-    "kept": false,
+    "kept": true,
     "stale": false
    },
    "jobs": {
@@ -17287,7 +17287,7 @@
      "bp": 25
     },
     "since_label": "Jan 2021",
-    "kept": false
+    "kept": true
    },
    "compass": {
     "asof_label": "Q3 2026",
@@ -19288,7 +19288,7 @@
       }
      ]
     },
-    "kept": false
+    "kept": true
    },
    "score": -0.33,
    "verdict": "normal"
