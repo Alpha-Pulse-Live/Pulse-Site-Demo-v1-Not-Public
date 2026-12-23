@@ -346,3 +346,14 @@ tv1001653873405,2026-12-18T15:00:00Z,US,Michigan Consumer Sentiment Final,Dec,56
 tv1001663501201,2026-12-21T15:00:00Z,EU,Consumer Confidence Flash,Dec,-16.1,-16.6,-16.9,,,medium
 tv1001650048401,2026-12-22T15:00:00Z,US,CB Consumer Confidence,Dec,92.2,102,102.4,,,medium
 tv1001660035202,2026-12-22T21:30:00Z,US,API Crude Oil Stock Change,w/o Dec 14,2.484,-1,-1.432,,M,medium
+tv1001661392501,2026-12-23T13:30:00Z,CA,Monthly GDP MoM,Oct,0.2,0.2,-0.3,%,,medium
+tv1001653914807,2026-12-23T13:30:00Z,US,Core PCE Price Index MoM,Nov,0.2,0.2,0.3,%,,key
+tv1001663743303,2026-12-23T13:30:00Z,US,Durable Goods Orders Ex Transp MoM,Nov,-0.2,0.5,0.5,%,,medium
+tv1001663743302,2026-12-23T13:30:00Z,US,Durable Goods Orders MoM,Nov,-1.6,-0.6,0.2,%,,key
+tv1001661638303,2026-12-23T13:30:00Z,US,GDP Growth Rate QoQ Final,Q3,4.3,4.3,2.2,%,,key
+tv1001661638302,2026-12-23T13:30:00Z,US,GDP Price Index QoQ Final,Q3,2,1.9,6.1,%,,medium
+tv1001701411702,2026-12-23T13:30:00Z,US,Initial Jobless Claims,w/o Dec 14,181,190,181,,K,medium
+tv1001653914806,2026-12-23T13:30:00Z,US,PCE Price Index MoM,Nov,0.1,0.1,0.3,%,,medium
+tv1001653914808,2026-12-23T13:30:00Z,US,PCE Price Index YoY,Nov,3.8,3.7,3.9,%,,medium
+tv1001653916201,2026-12-23T13:30:00Z,US,Personal Income MoM,Nov,0.3,0.3,0.8,%,,key
+tv1001653914802,2026-12-23T13:30:00Z,US,Personal Spending MoM,Nov,0.4,0.3,0.2,%,,key
