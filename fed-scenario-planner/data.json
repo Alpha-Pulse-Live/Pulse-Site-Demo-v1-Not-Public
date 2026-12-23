@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-23T02:47:00Z",
+ "generated": "2026-12-23T22:54:27Z",
  "problems": [],
  "pricing": {
   "meeting": "2027-01-27",
   "cut": 0,
-  "hike": 0.84,
-  "hold": 0.16,
-  "net_bp": 21.0,
+  "hike": 0.86,
+  "hold": 0.14,
+  "net_bp": 21.5,
   "effr": 4.14,
   "contract": "ZQG27.CBT",
-  "price": 95.6500015258789,
+  "price": 95.6449966430664,
   "asof": "2026-12-23",
   "source": "30-day fed funds futures via Yahoo (delayed); 25bp steps assumed"
  },
@@ -27,14 +27,14 @@
   "effr": 4.14,
   "asof": "2026-12-23",
   "rates": [
-   4.35,
-   4.5382,
-   4.62,
-   4.72,
-   4.745,
+   4.355,
+   4.5432,
+   4.63,
+   4.7229,
    4.755,
-   4.6775,
-   4.695
+   4.765,
+   4.7262,
+   4.705
   ],
   "compare": {
    "1w ago": {
@@ -65,7 +65,7 @@
    }
   },
   "source": "CBOT 30-day fed funds futures via Yahoo (delayed)",
-  "effr_date": "2026-12-21"
+  "effr_date": "2026-12-22"
  },
  "next_event": {
   "date": "2027-01-27",
