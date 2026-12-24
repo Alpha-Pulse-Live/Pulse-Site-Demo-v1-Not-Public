@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T06:57:41Z",
+ "generated": "2026-12-24T14:13:12Z",
  "demo": false,
  "history_start": "2019-01-01",
  "banks": [
@@ -9,7 +9,7 @@
    "name": "Federal Reserve",
    "rate_name": "Fed funds target range",
    "rate": 4.25,
-   "asof": "2026-12-23",
+   "asof": "2026-12-24",
    "last": {
     "date": "2026-12-09",
     "bp": 25,
@@ -130,7 +130,7 @@
      4.25
     ],
     [
-     "2026-12-23",
+     "2026-12-24",
      4.25
     ]
    ],
@@ -270,7 +270,7 @@
    "name": "Bank of England",
    "rate_name": "Bank Rate",
    "rate": 4.0,
-   "asof": "2026-12-22",
+   "asof": "2026-12-23",
    "last": {
     "date": "2026-12-17",
     "bp": 0,
@@ -391,7 +391,7 @@
      4.0
     ],
     [
-     "2026-12-22",
+     "2026-12-23",
      4.0
     ]
    ],
@@ -555,7 +555,7 @@
    "name": "Bank of Canada",
    "rate_name": "Overnight rate target",
    "rate": 2.75,
-   "asof": "2026-12-22",
+   "asof": "2026-12-23",
    "last": {
     "date": "2026-12-09",
     "bp": 25,
@@ -666,7 +666,7 @@
      2.75
     ],
     [
-     "2026-12-22",
+     "2026-12-23",
      2.75
     ]
    ],
@@ -976,7 +976,7 @@
    "name": "Norges Bank",
    "rate_name": "Policy rate",
    "rate": 4.5,
-   "asof": "2026-12-22",
+   "asof": "2026-12-23",
    "last": {
     "date": "2026-12-17",
     "bp": 0,
@@ -1101,7 +1101,7 @@
      4.5
     ],
     [
-     "2026-12-22",
+     "2026-12-23",
      4.5
     ]
    ],
@@ -1227,23 +1227,23 @@
  ],
  "log": [
   "FAIL BIS policy rates: could not fetch https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.GB+JP+CH+CA+AU+NZ+NO+SE?startPeriod=2019-01-01&format=csv (HTTP Error 503: Service Unavailable)",
-  "OK   USD  Fed       4.25% as of 2026-12-23 (FRED DFEDTARU), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
+  "OK   USD  Fed       4.25% as of 2026-12-24 (FRED DFEDTARU), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
   "OK   EUR  ECB       2.75% as of 2026-12-23 (FRED ECBDFR), last: {'date': '2026-12-17', 'bp': 25, 'kind': 'hike'}",
-  "OK   GBP  own feed: 4.0% as of 2026-12-22",
-  "OK   GBP  BoE       4.0% as of 2026-12-22 (own feed), last: {'date': '2026-12-17', 'bp': 0, 'kind': 'hold'}",
+  "OK   GBP  own feed: 4.0% as of 2026-12-23",
+  "OK   GBP  BoE       4.0% as of 2026-12-23 (own feed), last: {'date': '2026-12-17', 'bp': 0, 'kind': 'hold'}",
   "FAIL JPY: no BIS data for JP",
   "     JPY: kept yesterday's figures",
   "OK   CHF  own feed: 0.0% as of 2026-12-18",
   "OK   CHF  SNB       0.0% as of 2026-12-18 (own feed), last: {'date': '2026-12-10', 'bp': 0, 'kind': 'hold'}",
-  "OK   CAD  own feed: 2.75% as of 2026-12-22",
-  "OK   CAD  BoC       2.75% as of 2026-12-22 (own feed), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
+  "OK   CAD  own feed: 2.75% as of 2026-12-23",
+  "OK   CAD  BoC       2.75% as of 2026-12-23 (own feed), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
   "NOTE CAD: meeting dates in config.json run out on 2026-12-09, add the next year's",
   "OK   AUD  own feed: 4.85% as of 2026-12-23",
   "OK   AUD  RBA       4.85% as of 2026-12-23 (own feed), last: {'date': '2026-12-08', 'bp': 0, 'kind': 'hold'}",
   "FAIL NZD: no BIS data for NZ",
   "     NZD: kept yesterday's figures",
-  "OK   NOK  own feed: 4.5% as of 2026-12-22",
-  "OK   NOK  Norges    4.5% as of 2026-12-22 (own feed), last: {'date': '2026-12-17', 'bp': 0, 'kind': 'hold'}",
+  "OK   NOK  own feed: 4.5% as of 2026-12-23",
+  "OK   NOK  Norges    4.5% as of 2026-12-23 (own feed), last: {'date': '2026-12-17', 'bp': 0, 'kind': 'hold'}",
   "OK   SEK  own feed: 2.0% as of 2026-12-23",
   "OK   SEK  Riksbank  2.0% as of 2026-12-23 (own feed), last: {'date': '2026-12-16', 'bp': 0, 'kind': 'hold'}"
  ]
