@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T13:45:00Z",
+ "generated": "2026-12-24T06:43:08Z",
  "demo": false,
  "schema": 3,
  "history_years": 10,
@@ -171,7 +171,7 @@
     "state": "warm",
     "range_lo": 0.54,
     "range_hi": 0.96,
-    "pos": 63.5,
+    "pos": 63.2,
     "zone_l": 44.8,
     "zone_r": 60.3,
     "trail": [
