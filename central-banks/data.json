@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T20:52:55Z",
+ "generated": "2026-12-24T00:38:55Z",
  "demo": false,
  "history_start": "2019-01-01",
  "banks": [
@@ -679,7 +679,7 @@
    "name": "Reserve Bank of Australia",
    "rate_name": "Cash rate target",
    "rate": 4.85,
-   "asof": "2026-12-22",
+   "asof": "2026-12-23",
    "last": {
     "date": "2026-12-08",
     "bp": 0,
@@ -816,7 +816,7 @@
      4.85
     ],
     [
-     "2026-12-22",
+     "2026-12-23",
      4.85
     ]
    ],
@@ -1238,8 +1238,8 @@
   "OK   CAD  own feed: 2.75% as of 2026-12-22",
   "OK   CAD  BoC       2.75% as of 2026-12-22 (own feed), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
   "NOTE CAD: meeting dates in config.json run out on 2026-12-09, add the next year's",
-  "OK   AUD  own feed: 4.85% as of 2026-12-22",
-  "OK   AUD  RBA       4.85% as of 2026-12-22 (own feed), last: {'date': '2026-12-08', 'bp': 0, 'kind': 'hold'}",
+  "OK   AUD  own feed: 4.85% as of 2026-12-23",
+  "OK   AUD  RBA       4.85% as of 2026-12-23 (own feed), last: {'date': '2026-12-08', 'bp': 0, 'kind': 'hold'}",
   "FAIL NZD: no BIS data for NZ",
   "     NZD: kept yesterday's figures",
   "OK   NOK  own feed: 4.5% as of 2026-12-22",
