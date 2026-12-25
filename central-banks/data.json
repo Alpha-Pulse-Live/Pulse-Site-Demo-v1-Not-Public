@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T06:53:42Z",
+ "generated": "2026-12-25T14:10:20Z",
  "demo": false,
  "history_start": "2019-01-01",
  "banks": [
@@ -9,7 +9,7 @@
    "name": "Federal Reserve",
    "rate_name": "Fed funds target range",
    "rate": 4.25,
-   "asof": "2026-12-24",
+   "asof": "2026-12-25",
    "last": {
     "date": "2026-12-09",
     "bp": 25,
@@ -130,7 +130,7 @@
      4.25
     ],
     [
-     "2026-12-24",
+     "2026-12-25",
      4.25
     ]
    ],
@@ -1227,7 +1227,7 @@
  ],
  "log": [
   "FAIL BIS policy rates: could not fetch https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.GB+JP+CH+CA+AU+NZ+NO+SE?startPeriod=2019-01-01&format=csv (HTTP Error 503: Service Unavailable)",
-  "OK   USD  Fed       4.25% as of 2026-12-24 (FRED DFEDTARU), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
+  "OK   USD  Fed       4.25% as of 2026-12-25 (FRED DFEDTARU), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
   "OK   EUR  ECB       2.75% as of 2026-12-23 (FRED ECBDFR), last: {'date': '2026-12-17', 'bp': 25, 'kind': 'hike'}",
   "OK   GBP  own feed: 4.0% as of 2026-12-23",
   "OK   GBP  BoE       4.0% as of 2026-12-23 (own feed), last: {'date': '2026-12-17', 'bp': 0, 'kind': 'hold'}",
