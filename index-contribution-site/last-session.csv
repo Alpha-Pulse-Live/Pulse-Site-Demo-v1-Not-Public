@@ -1,5 +1,5 @@
 Index,Google ticker,Sector,Ref mcap $bn (NDX rows: QQQ weight % / price on weights date x1000),Symbol,Name,In top 50,Weight %,% chg,Dow pts,Check: sum of members (pts),Check: weights sum %,"Prev close (NDX rows, rolls the weights)","Company name (static, for the site's stock lookup)"
-IDX_SPX,,,"7,430.93",SPX,24 Dec 13:41,,"7,378.44",0.7113969891,,53.34765791,100,,
+IDX_SPX,,,"7,430.93",SPX,24 Dec 13:41,,"7,378.44",0.7113969891,,53.32647704,100,,
 IDX_NDX,,,"28,003.51",NDX,24 Dec 14:15,,"27,865.04",0.4969309213,,143.9871353,100,,
 IDX_DOW,,,"50,539.15",DOW,24 Dec 13:50,,"50,106.46",0.8635413478,,437.07,100,,
 DIVISOR,,,,DOW,,,0.168234,,,,,,
@@ -75,7 +75,7 @@ SPX,NYSE:COP,EN,185,COP,,FALSE,0.2717994538,0.64,,,,,ConocoPhillips
 SPX,NYSE:UNP,IND,180.7,UNP,,FALSE,0.265481953,0.43,,,,,Union Pacific Corporation
 SPX,NYSE:DE,IND,182.1,DE,,FALSE,0.2675388137,0.48,,,,,Deere & Company
 SPX,NYSE:NEE,UT,175.6,NEE,,FALSE,0.2579891032,0.5,,,,,"NextEra Energy, Inc."
-SPX,NYSE:WELL,RE,172.1,WELL,,FALSE,0.2528469513,1.56,,,,,Welltower Inc.
+SPX,NYSE:WELL,RE,172.1,WELL,,FALSE,0.2528469513,1.52,,,,,Welltower Inc.
 SPX,NYSE:PFE,HC,174,PFE,,FALSE,0.2556384052,1.04,,,,,"Pfizer, Inc."
 SPX,NYSE:DHR,HC,163.4,DHR,,FALSE,0.2400650311,1.24,,,,,Danaher Corporation
 SPX,NASDAQ:STX,IT,148,STX,,FALSE,0.217439563,-0.84,,,,,Seagate Technology Holdings PLC
@@ -101,7 +101,7 @@ SPX,NYSE:COF,FIN,123.2,COF,,FALSE,0.1810037444,0.62,,,,,Capital One Financial Co
 SPX,NYSE:BMY,HC,127.7,BMY,,FALSE,0.1876150824,0.77,,,,,Bristol-Myers Squibb Company
 SPX,NYSE:MDT,HC,123.5,MDT,,FALSE,0.1814445002,0.99,,,,,Medtronic plc.
 SPX,NYSE:PLD,RE,124.1,PLD,,FALSE,0.182326012,1.02,,,,,"Prologis, Inc."
-SPX,NYSE:MPC,EN,124.9,MPC,,FALSE,0.183501361,0.49,,,,,Marathon Petroleum Corporation
+SPX,NYSE:MPC,EN,124.9,MPC,,FALSE,0.183501361,0.39,,,,,Marathon Petroleum Corporation
 SPX,NASDAQ:SBUX,CD,118.2,SBUX,,FALSE,0.1736578132,1.2,,,,,Starbucks Corporation
 SPX,NYSE:SYK,HC,111.9,SYK,,FALSE,0.1644019399,1.2,,,,,Stryker Corporation
 SPX,NYSE:PH,IND,113.5,PH,,FALSE,0.1667526379,0.19,,,,,Parker-Hannifin Corporation
@@ -379,7 +379,7 @@ SPX,NYSE:EIX,UT,22.6,EIX,,FALSE,0.03320360895,0.75,,,,,Edison International
 SPX,NYSE:L,FIN,22.8,L,,FALSE,0.0334974462,0.86,,,,,Loews Corporation
 SPX,NASDAQ:TROW,FIN,22.2,TROW,,FALSE,0.03261593445,1.22,,,,,"T. Rowe Price Group, Inc."
 SPX,NYSE:GPN,FIN,25.6,GPN,,FALSE,0.03761116766,0.97,,,,,Global Payments Inc.
-SPX,NYSE:PKG,MAT,22.9,PKG,,FALSE,0.03364436482,1.15,,,,,Packaging Corporation of America
+SPX,NYSE:PKG,MAT,22.9,PKG,,FALSE,0.03364436482,1.16,,,,,Packaging Corporation of America
 SPX,NYSE:STE,HC,22.1,STE,,FALSE,0.03246901583,0.76,,,,,STERIS plc (Ireland)
 SPX,NYSE:TPL,EN,22.9,TPL,,FALSE,0.03364436482,1.23,,,,,Texas Pacific Land Corporation
 SPX,NASDAQ:SMCI,IT,21.6,SMCI,,FALSE,0.03173442271,1.02,,,,,"Super Micro Computer, Inc."
@@ -408,7 +408,7 @@ SPX,NYSE:BR,IND,20.2,BR,,FALSE,0.02967756198,0.67,,,,,"Broadridge Financial Solu
 SPX,NASDAQ:EVRG,UT,19.8,EVRG,,FALSE,0.02908988749,0.98,,,,,"Evergy, Inc."
 SPX,NASDAQ:SBAC,RE,19.9,SBAC,,FALSE,0.02923680611,1.86,,,,,SBA Communications Corporation
 SPX,NYSE:FTV,IND,19.4,FTV,,FALSE,0.02850221299,0.57,,,,,Fortive Corporation
-SPX,NYSE:TSN,CS,19.7,TSN,,FALSE,0.02894296886,0.94,,,,,"Tyson Foods, Inc."
+SPX,NYSE:TSN,CS,19.7,TSN,,FALSE,0.02894296886,0.92,,,,,"Tyson Foods, Inc."
 SPX,NYSE:FIS,FIN,19.9,FIS,,FALSE,0.02923680611,1.67,,,,,"Fidelity National Information Services, Inc."
 SPX,NASDAQ:CHTR,COM,19.6,CHTR,,FALSE,0.02879605024,2.95,,,,,"Charter Communications, Inc."
 SPX,NYSE:IP,MAT,19.3,IP,,FALSE,0.02835529437,1.9,,,,,International Paper Company
