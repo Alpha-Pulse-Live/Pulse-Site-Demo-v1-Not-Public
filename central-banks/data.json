@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T23:53:20Z",
+ "generated": "2026-12-27T07:01:15Z",
  "demo": false,
  "history_start": "2019-01-01",
  "banks": [
@@ -396,7 +396,8 @@
     ]
    ],
    "last_meeting_on_file": "2027-12-16",
-   "source": "own feed"
+   "source": "own feed",
+   "stale": true
   },
   {
    "code": "JPY",
@@ -1229,8 +1230,9 @@
   "FAIL BIS policy rates: could not fetch https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.GB+JP+CH+CA+AU+NZ+NO+SE?startPeriod=2019-01-01&format=csv (HTTP Error 503: Service Unavailable)",
   "OK   USD  Fed       4.25% as of 2026-12-26 (FRED DFEDTARU), last: {'date': '2026-12-09', 'bp': 25, 'kind': 'hike'}",
   "OK   EUR  ECB       2.75% as of 2026-12-23 (FRED ECBDFR), last: {'date': '2026-12-17', 'bp': 25, 'kind': 'hike'}",
-  "OK   GBP  own feed: 4.0% as of 2026-12-23",
-  "OK   GBP  BoE       4.0% as of 2026-12-23 (own feed), last: {'date': '2026-12-17', 'bp': 0, 'kind': 'hold'}",
+  "WARN GBP  own feed failed, using BIS: no data",
+  "FAIL GBP: no BIS data and own feed failed",
+  "     GBP: kept yesterday's figures",
   "FAIL JPY: no BIS data for JP",
   "     JPY: kept yesterday's figures",
   "OK   CHF  own feed: 0.0% as of 2026-12-18",
