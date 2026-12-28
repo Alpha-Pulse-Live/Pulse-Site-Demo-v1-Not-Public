@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T01:10:54Z",
+ "generated": "2026-12-28T21:50:02Z",
  "path": {
   "base": 2.7,
   "base_period": "2026-12-23",
@@ -61,12 +61,12 @@
   "source": "Eurex ECB Dated \u20acSTR Futures (FEMP), daily settlement"
  },
  "estr": {
-  "value": 2.697,
-  "date": "2026-12-23"
+  "value": 2.707,
+  "date": "2026-12-24"
  },
  "dfr": {
   "value": 2.75,
-  "date": "2026-12-26"
+  "date": "2026-12-28"
  },
  "problems": []
 }
