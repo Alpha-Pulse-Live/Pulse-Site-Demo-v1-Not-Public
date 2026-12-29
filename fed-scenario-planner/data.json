@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T04:22:35Z",
+ "generated": "2026-12-29T23:01:44Z",
  "problems": [],
  "pricing": {
   "meeting": "2027-01-27",
@@ -29,12 +29,12 @@
   "rates": [
    4.35,
    4.5382,
-   4.635,
-   4.7421,
-   4.775,
-   4.775,
-   4.775,
-   4.715
+   4.63,
+   4.7229,
+   4.76,
+   4.77,
+   4.7313,
+   4.71
   ],
   "compare": {
    "1w ago": {
@@ -65,7 +65,7 @@
    }
   },
   "source": "CBOT 30-day fed funds futures via Yahoo (delayed)",
-  "effr_date": "2026-12-24"
+  "effr_date": "2026-12-28"
  },
  "next_event": {
   "date": "2027-01-27",
