@@ -374,3 +374,5 @@ tv1001701729601,2026-12-30T07:00:00Z,GB,Nationwide Housing Prices YoY,Dec,-0.1,0
 tv1001656234801,2026-12-30T08:00:00Z,CH,KOF Leading Indicators,Dec,103.9,105.5,105.4,,,medium
 tv1001671902803,2026-12-30T09:00:00Z,EU,M3 Money Supply Annual Growth,Nov,2.9,3.4,3.6,%,,medium
 tv1001700060501,2026-12-30T14:45:00Z,US,Chicago PMI,Dec,53.9,56,57.4,,,medium
+tv1001692991006,2026-12-30T15:30:00Z,US,EIA Crude Oil Stocks Change,w/o Dec 21,4.96,-0.45,0.828,,M,medium
+tv1001692991008,2026-12-30T15:30:00Z,US,EIA Gasoline Stocks Change,w/o Dec 21,-0.463,3.085,0.877,,M,medium
